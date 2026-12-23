@@ -4,8 +4,15 @@ const fs = require('node:fs');
 const path = require('node:path');
 const portfolio = false;
 const workflow = fs.readFileSync(path.join(__dirname, '../workflows/release-conventions.yml'), 'utf8');
-const script = workflow.split('          script: |\n')[1].split('  release-policy:')[0]
-  .split('\n').map(line => line.slice(12)).join('\n');
+const lines = workflow.split(/\r?\n/);
+const scriptStart = lines.indexOf('          script: |');
+assert.notEqual(scriptStart, -1, 'title normalization script must exist');
+const scriptLines = [];
+for (const line of lines.slice(scriptStart + 1)) {
+  if (line.trim() && !line.startsWith('            ')) break;
+  scriptLines.push(line.slice(12));
+}
+const script = scriptLines.join('\n');
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 const normalize = new AsyncFunction('github', 'context', 'core', script);
 async function run(title, overrides = {}) {

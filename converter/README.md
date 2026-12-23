@@ -16,7 +16,7 @@ cd converter
 npm install        # sharp (image decode/resize) + node-hid (device send)
 ```
 
-Node 18+. The pure encode/checksum/pack logic needs neither dependency — only image
+Node 20.9+. The pure encode/checksum/pack logic needs neither dependency — only image
 decoding (`sharp`) and `--send` (`node-hid`) do. Python 3 is used by the verifier and is
 optional (the tool degrades gracefully if it's missing).
 
