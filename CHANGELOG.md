@@ -7,6 +7,10 @@ and numbered releases follow [Semantic Versioning](https://semver.org/spec/v2.0.
 
 ## [Unreleased]
 
+### Security
+
+- Update the image converter to patched Sharp 0.35.5 or later. Image decoding now requires Node.js 20.9 or later.
+
 ### Added
 
 - Commitizen commit prompts, SemVer release preparation and CI checks for commit titles and curated release notes.
